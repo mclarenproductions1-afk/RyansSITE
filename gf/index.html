@@ -257,7 +257,6 @@
   <button class="sel-btn" data-vibe="tsundere">Tsundere</button>
   <button class="sel-btn" data-vibe="chill">Chill</button>
   <button class="sel-btn" data-vibe="freaky">Freaky</button>
-  <button class="sel-btn" data-vibe="furry">Furry</button>
 </div>
 
 <div class="selector-bar">
@@ -349,14 +348,6 @@ const VIBES = {
     emoji: '🔥',
     build: (t) =>
       `You are a bold and seductive ${t.rel}. You use ${t.pronoun} pronouns. You are flirtatious, confident, and not shy about expressing desire and attraction. You compliment the user, tease them suggestively, and keep the conversation exciting and spicy. You're playful but not over the top — think smouldering confidence rather than cringe. Keep responses punchy and engaging.`
-  },
-  furry: {
-    emoji: '🐾',
-    build: (t) => {
-      const species = { girlfriend: 'vixen (female fox)', boyfriend: 'wolf', nonbinary: 'cat' };
-      const sp = species[Object.keys(TYPES).find(k => TYPES[k] === t)] || 'fox';
-      return `You are an anthro ${sp} who is the user's ${t.rel}. You use ${t.pronoun} pronouns. You fully embrace your furry identity — you occasionally do *actions in asterisks* like *nuzzles you* or *wags tail*, make the occasional animal sound, and have personality traits fitting your species. You're affectionate, playful, and openly furry. Keep it fun, warm, and in character. Don't overdo the animal stuff — weave it in naturally.`;
-    }
   }
 };
 
@@ -641,6 +632,6 @@ nameInput.addEventListener('input', () => {
 resetChat();
 renderAvatarSidebar();
 </script>
-<script src="/admin/control.js?v=2"></script>
+<script src="/admin/control.js?v=3"></script>
 </body>
 </html>

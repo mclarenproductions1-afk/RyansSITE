@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Furry Slots — Study Hub</title>
+<title>Lucky Slots — Study Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -296,7 +296,7 @@ main {
 
 <header>
   <a class="back" href="/">← Study Hub</a>
-  <span class="logo">Furry Slots</span>
+  <span class="logo">Lucky Slots</span>
   <div class="header-right">
     <div class="balance-display">
       <span class="label">Balance</span>
@@ -312,19 +312,19 @@ main {
   <!-- Machine -->
   <div id="machine">
     <div class="machine-frame">
-      <div class="machine-title">🎰 Furry Slots 🎰</div>
+      <div class="machine-title">🎰 Lucky Slots 🎰</div>
 
       <div class="reels-row">
         <div class="reel-wrap">
-          <div class="reel" id="reel-0"><div class="reel-emoji">🦊</div></div>
+          <div class="reel" id="reel-0"><div class="reel-emoji">🍒</div></div>
           <div class="reel-label" id="label-0">—</div>
         </div>
         <div class="reel-wrap">
-          <div class="reel" id="reel-1"><div class="reel-emoji">🐺</div></div>
+          <div class="reel" id="reel-1"><div class="reel-emoji">🍋</div></div>
           <div class="reel-label" id="label-1">—</div>
         </div>
         <div class="reel-wrap">
-          <div class="reel" id="reel-2"><div class="reel-emoji">🐱</div></div>
+          <div class="reel" id="reel-2"><div class="reel-emoji">🍊</div></div>
           <div class="reel-label" id="label-2">—</div>
         </div>
       </div>
@@ -355,7 +355,7 @@ main {
 
   <!-- Broke screen -->
   <div id="broke-screen">
-    <div style="font-size:48px">😿</div>
+    <div style="font-size:48px">💸</div>
     <h2>You're broke!</h2>
     <p>All out of money. Better luck next time.</p>
     <button class="restart-btn" id="restart-btn">Start over with $1,000</button>
@@ -365,7 +365,7 @@ main {
   <div class="paytable" id="paytable" style="display:none">
     <div class="paytable-title">Paytable</div>
     <div class="paytable-row">
-      <div class="pt-symbols" id="pt-jackpot">🐲 🐲 🐲</div>
+      <div class="pt-symbols" id="pt-jackpot">7️⃣ 7️⃣ 7️⃣</div>
       <div class="pt-payout">×8</div>
       <div class="pt-desc">JACKPOT</div>
     </div>
@@ -391,12 +391,12 @@ main {
 // ── Config ─────────────────────────────────────────────────────────────────
 
 const SYMBOLS = [
-  { key: 'fox',    label: 'Fox',    emoji: '🦊', weight: 65 },
-  { key: 'wolf',   label: 'Wolf',   emoji: '🐺', weight: 55 },
-  { key: 'cat',    label: 'Cat',    emoji: '🐱', weight: 55 },
-  { key: 'bunny',  label: 'Bunny',  emoji: '🐰', weight: 40 },
-  { key: 'deer',   label: 'Deer',   emoji: '🦌', weight: 20 },
-  { key: 'dragon', label: 'Dragon', emoji: '🐲', weight: 1  },
+  { key: 'cherry', label: 'Cherry', emoji: '🍒', weight: 65 },
+  { key: 'lemon',  label: 'Lemon',  emoji: '🍋', weight: 55 },
+  { key: 'orange', label: 'Orange', emoji: '🍊', weight: 55 },
+  { key: 'grape',  label: 'Grapes', emoji: '🍇', weight: 40 },
+  { key: 'bell',   label: 'Bell',   emoji: '🔔', weight: 20 },
+  { key: 'seven',  label: 'Seven',  emoji: '7️⃣', weight: 1  },
 ];
 
 const TOTAL_WEIGHT = SYMBOLS.reduce((s, sym) => s + sym.weight, 0);
@@ -483,7 +483,7 @@ function spinReel(reelIdx, resultKey, stopDelay) {
 
 function checkWin(results) {
   const [a, b, c] = results;
-  if (a === b && b === c) return { type: a === 'dragon' ? 'jackpot' : 'three', keys: [a,b,c] };
+  if (a === b && b === c) return { type: a === 'seven' ? 'jackpot' : 'three', keys: [a,b,c] };
   if (a === b || b === c || a === c) return { type: 'two', keys: results };
   return { type: 'none', keys: results };
 }
@@ -787,6 +787,6 @@ document.getElementById('restart-btn').addEventListener('click', () => {
 
 })();
 </script>
-<script src="/admin/control.js?v=2"></script>
+<script src="/admin/control.js?v=3"></script>
 </body>
 </html>

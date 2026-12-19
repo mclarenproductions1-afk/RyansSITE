@@ -9,7 +9,8 @@
   var SESS  = 'rys-sess';
   var BAL   = 'rys-bal';
 
-  var STATE_URL = '/admin/state.json';
+  // Read live from the repo: the hosted copy is only refreshed on deploy
+  var STATE_URL = 'https://raw.githubusercontent.com/' + REPO + '/main/admin/state.json';
   var POLL      = 20000; // 20 s
   var BOOT      = Date.now();
 
@@ -412,9 +413,12 @@
   // ── Admin state polling ────────────────────────────────────────────────────
   async function checkAdminState() {
     try {
-      var r = await fetch(STATE_URL + '?_=' + Date.now(), { cache: 'no-store' });
-      if (!r.ok) return;
-      var s = await r.json();
+      var s = await _ablyReadLatest('ryanssite-admin-state'); // instant when available
+      if (!s) {
+        var r = await fetch(STATE_URL + '?_=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) return;
+        s = await r.json();
+      }
       applyBanner(s.banner);
       applyMaintenance(s.maintenance);
       applyRedirect(s.redirect);

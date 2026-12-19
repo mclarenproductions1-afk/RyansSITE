@@ -278,7 +278,7 @@
 
     <a class="app-card" href="/gf">
       <div class="card-title">AI Companion</div>
-      <div class="card-desc">AI girlfriend, boyfriend, or non-binary partner. Pick your type and vibe — sweet, flirty, nerdy, freaky, furry, and more. Buy outfits from the Wardrobe with your gambling balance.</div>
+      <div class="card-desc">AI girlfriend, boyfriend, or non-binary partner. Pick your type and vibe — sweet, flirty, nerdy, freaky, and more. Buy outfits from the Wardrobe with your gambling balance.</div>
       <span class="card-link">Open →</span>
     </a>
 
@@ -306,8 +306,8 @@
     </a>
 
     <a class="app-card" href="/slots">
-      <div class="card-title">Furry Slots</div>
-      <div class="card-desc">Spin the reels with real furry art. Match three to win big, hit dragons for the jackpot.</div>
+      <div class="card-title">Lucky Slots</div>
+      <div class="card-desc">Spin the classic fruit reels. Match three to win big, hit lucky sevens for the jackpot.</div>
       <span class="card-link">Open →</span>
     </a>
 
@@ -356,22 +356,16 @@
       <span class="card-link">Open →</span>
     </a>
 
-    <a class="app-card" href="/furry">
-      <div class="card-title">Furry Hangout</div>
-      <div class="card-desc">Create your fursona and hang out with friends. Boop, nuzzle, howl, and vibe in real time.</div>
-      <span class="card-link">Open →</span>
-    </a>
-
   </div>
 
 </main>
 
 <footer style="display:flex;align-items:center;justify-content:space-between">
-  <span>bigballzlord.online</span>
+  <span>Study Hub</span>
   <a href="/admin" style="font-size:11px;color:var(--muted);text-decoration:none;opacity:0.4">admin</a>
 </footer>
 
-<script src="/admin/control.js?v=2"></script>
+<script src="/admin/control.js?v=3"></script>
 <script>
 // Hide updates banner if already dismissed
 if (sessionStorage.getItem('hide-updates')) {
@@ -478,6 +472,7 @@ if (sessionStorage.getItem('hide-updates')) {
 
   function fmtLb(n) {
     if (!n || n <= 0) return '$0';
+    if (!isFinite(n)) return '$∞';
     if (n < 1e3)  return '$' + Math.floor(n).toLocaleString();
     if (n < 1e6)  return '$' + (n / 1e3).toFixed(1)  + 'K';
     if (n < 1e9)  return '$' + (n / 1e6).toFixed(2)  + 'M';
@@ -512,7 +507,8 @@ if (sessionStorage.getItem('hide-updates')) {
         return { name: u, bal: bal };
       }));
       users.sort((a, b) => b.bal - a.bal);
-      const top = users.slice(0, 10);
+      // Keep offensive usernames off the public leaderboard (accounts still work)
+      const top = users.filter(u => !/fag|goy|ballsack/i.test(u.name)).slice(0, 10);
       lbBody.innerHTML = top.map((u, i) =>
         `<div class="leaderboard-row">
           <span class="lb-rank">${i + 1}</span>
